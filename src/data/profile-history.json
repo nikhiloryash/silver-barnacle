@@ -1,7 +1,14 @@
 {
   "username": "private_friend",
-  "lastUpdated": "2026-12-30T16:58:19Z",
+  "lastUpdated": "2026-12-30T16:58:24Z",
   "images": [
+    {
+      "version": 4,
+      "filename": "photo_004.jpg",
+      "path": "/profile-archive/photo_004.jpg",
+      "date": "2026-12-30",
+      "sha256": "234e786a55ac04340418296a7b8d8578ea707456133563cea6bdce83a8c8c99c"
+    },
     {
       "version": 3,
       "filename": "photo_003.jpg",
