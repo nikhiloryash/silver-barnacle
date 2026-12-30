@@ -1,7 +1,14 @@
 {
   "username": "history_target",
-  "lastUpdated": "2026-12-30T16:58:35Z",
+  "lastUpdated": "2026-12-30T16:58:40Z",
   "images": [
+    {
+      "version": 6,
+      "filename": "photo_006.png",
+      "path": "/profile-archive/photo_006.png",
+      "date": "2026-12-30",
+      "sha256": "351008668f8046fc6e031b684365f14265bdc37e9b2c5f594d153186fd2f5808"
+    },
     {
       "version": 5,
       "filename": "photo_005.jpg",
