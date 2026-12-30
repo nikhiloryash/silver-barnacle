@@ -1,7 +1,14 @@
 {
-  "username": "boot_target",
-  "lastUpdated": "2026-12-30T16:58:10Z",
+  "username": "private_friend",
+  "lastUpdated": "2026-12-30T16:58:19Z",
   "images": [
+    {
+      "version": 3,
+      "filename": "photo_003.jpg",
+      "path": "/profile-archive/photo_003.jpg",
+      "date": "2026-12-30",
+      "sha256": "15ebc732ac509b4c11dc611fb2407cea2c8eccb6349e601457d61fdcf106ddf9"
+    },
     {
       "version": 2,
       "filename": "photo_002.jpg",
