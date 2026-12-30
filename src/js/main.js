@@ -1,4 +1,4 @@
-import { filterMedia, filterRevisions } from './auditEngine.js';
+import { filterMedia, filterRevisions, normalizeProfileHistory } from './auditEngine.js';
 import {
   renderDossierPanel,
   renderEventFilterBar,
@@ -296,17 +296,18 @@ async function init() {
       throw new Error(`HTTP ${response.status} while loading ${DATA_URL}`);
     }
 
-    const data = await response.json();
+    const rawData = await response.json();
+    const data = normalizeProfileHistory(rawData);
     state.data = data;
 
-    for (const media of data.mediaArchive || []) {
+    for (const media of data.mediaArchive) {
       state.mediaById.set(media.id, media);
     }
-    for (const rev of data.revisions || []) {
+    for (const rev of data.revisions) {
       state.revisionsById.set(rev.id, rev);
     }
 
-    const sortedChronological = [...(data.revisions || [])].sort(
+    const sortedChronological = [...data.revisions].sort(
       (a, b) => a.revisionNumber - b.revisionNumber
     );
     state.selectedRevisionId = sortedChronological[sortedChronological.length - 1]?.id || null;
@@ -317,11 +318,20 @@ async function init() {
     renderAuditSection();
     renderGallerySection();
 
-    els.footerAccountMeta.textContent = `EXPORTED ${data.account.archiveExportedAt} · SCHEMA ${data.schemaVersion}`;
+    const exportedLabel = data.account.archiveExportedAt
+      ? `EXPORTED ${data.account.archiveExportedAt} · `
+      : '';
+    els.footerAccountMeta.textContent = `${exportedLabel}SCHEMA ${data.schemaVersion}`;
     setupEventListeners();
   } catch (error) {
     els.appError.hidden = false;
-    els.appError.textContent = `Unable to load src/data/profile-history.json (${error.message}). Serve this folder over HTTP (for example: python -m http.server 8080).`;
+    const isNetworkOrFileIssue =
+      window.location.protocol === 'file:' ||
+      error.name === 'TypeError' ||
+      String(error.message).startsWith('HTTP ');
+    els.appError.textContent = isNetworkOrFileIssue
+      ? `Unable to load src/data/profile-history.json (${error.message}). Serve this folder over HTTP (for example: python -m http.server 8080).`
+      : `Unable to parse src/data/profile-history.json (${error.message}).`;
   }
 }
 

@@ -49,14 +49,22 @@ const SNAPSHOT_FIELD_LABELS = {
  * Renders the top account masthead dossier and KPI summary cells.
  */
 export function renderMasthead(container, data, mediaById) {
-  const { account, revisions, mediaArchive } = data;
+  const account = data?.account || {};
+  const revisions = Array.isArray(data?.revisions) ? data.revisions : [];
+  const mediaArchive = Array.isArray(data?.mediaArchive) ? data.mediaArchive : [];
   const sortedRevisions = [...revisions].sort((a, b) => a.revisionNumber - b.revisionNumber);
   const latestRevision = sortedRevisions[sortedRevisions.length - 1];
   const latestSnapshot = latestRevision?.snapshot || {};
   const activeAvatar = mediaById.get(latestSnapshot.avatarAssetId);
   const totalChanges = revisions.reduce((sum, rev) => sum + (rev.changes?.length || 0), 0);
-  const createdYear = new Date(account.createdAt).getUTCFullYear();
-  const exportedYear = new Date(account.archiveExportedAt).getUTCFullYear();
+  const createdYear = account.createdAt ? new Date(account.createdAt).getUTCFullYear() : NaN;
+  const exportedYear = account.archiveExportedAt
+    ? new Date(account.archiveExportedAt).getUTCFullYear()
+    : NaN;
+  const custodySpan =
+    Number.isFinite(createdYear) && Number.isFinite(exportedYear)
+      ? `${createdYear}–${exportedYear}`
+      : '—';
 
   const avatarMarkup = activeAvatar
     ? `<img src="${escapeHtml(buildMediaPath(activeAvatar))}" alt="${escapeHtml(activeAvatar.title)}" />`
@@ -90,7 +98,7 @@ export function renderMasthead(container, data, mediaById) {
         <span class="stat-cell__label">Media Plates</span>
       </div>
       <div class="stat-cell">
-        <span class="stat-cell__value">${createdYear}–${exportedYear}</span>
+        <span class="stat-cell__value">${escapeHtml(custodySpan)}</span>
         <span class="stat-cell__label">Custody Span</span>
       </div>
     </div>
@@ -100,8 +108,9 @@ export function renderMasthead(container, data, mediaById) {
 /**
  * Renders event category filter chips for the audit ledger.
  */
-export function renderEventFilterBar(container, revisions, activeEventType) {
-  const counts = revisions.reduce(
+export function renderEventFilterBar(container, revisions = [], activeEventType) {
+  const list = Array.isArray(revisions) ? revisions : [];
+  const counts = list.reduce(
     (acc, rev) => {
       acc.all += 1;
       acc[rev.eventType] = (acc[rev.eventType] || 0) + 1;
