@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Meridian Archive Architectural Banner 2024">
+  <rect width="1200" height="400" fill="#202622"/>
+  <g stroke="#E8E1D3" stroke-opacity="0.14" stroke-width="1">
+    <line x1="60" y1="60" x2="1140" y2="60"/>
+    <line x1="60" y1="340" x2="1140" y2="340"/>
+    <line x1="60" y1="60" x2="60" y2="340"/>
+    <line x1="1140" y1="60" x2="1140" y2="340"/>
+  </g>
+  <!-- Arched colonnade motif -->
+  <path d="M740 340 L740 190 A90 90 0 0 1 920 190 L920 340" fill="none" stroke="#E8E1D3" stroke-width="1.5" stroke-opacity="0.6"/>
+  <path d="M780 340 L780 205 A50 50 0 0 1 880 205 L880 340" fill="none" stroke="#9A2B26" stroke-width="2"/>
+  <path d="M960 340 L960 190 A90 90 0 0 1 1140 190" fill="none" stroke="#E8E1D3" stroke-width="1" stroke-opacity="0.35"/>
+  <text x="104" y="176" font-family="Georgia, serif" font-size="46" fill="#F4EFE6">Meridian Digital Archive</text>
+  <text x="106" y="220" font-family="monospace" font-size="14" fill="#C9C0B0" letter-spacing="3">DOMAIN MIGRATION · MERIDIAN-ARCHIVE.ORG</text>
+  <rect x="106" y="248" width="120" height="3" fill="#9A2B26"/>
+</svg>

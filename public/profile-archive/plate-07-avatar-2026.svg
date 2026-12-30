@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Current Archival Crest Avatar 2026">
+  <rect width="400" height="400" fill="#F4EFE6"/>
+  <rect x="18" y="18" width="364" height="364" fill="none" stroke="#1B1916" stroke-width="2"/>
+  <rect x="28" y="28" width="344" height="344" fill="none" stroke="#9A2B26" stroke-width="1"/>
+  <circle cx="200" cy="196" r="106" fill="#1B1916"/>
+  <circle cx="200" cy="196" r="94" fill="none" stroke="#F4EFE6" stroke-width="1" stroke-opacity="0.45"/>
+  <path d="M148 232 L148 160 L176 160 M148 196 L172 196 M148 232 L176 232" fill="none" stroke="#F4EFE6" stroke-width="6" stroke-linecap="square"/>
+  <path d="M204 160 L226 232 L248 160" fill="none" stroke="#F4EFE6" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="200" cy="118" r="5" fill="#9A2B26"/>
+  <rect x="136" y="324" width="128" height="22" fill="#9A2B26"/>
+  <text x="200" y="339" text-anchor="middle" font-family="monospace" font-size="11" fill="#FBF8F2" letter-spacing="2">ACTIVE · 2026</text>
+</svg>

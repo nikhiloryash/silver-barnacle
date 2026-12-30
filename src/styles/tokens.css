@@ -1,0 +1,48 @@
+:root {
+  /* Surfaces — Editorial Archival Cotton Paper & Stock */
+  --bg-paper: #f4efe6;
+  --bg-sheet: #fbf8f2;
+  --bg-inset: #ece5d8;
+  --bg-hover: #efe8db;
+  --bg-dark-frame: #1b1916;
+
+  /* Ink & Typography */
+  --ink-primary: #1b1916;
+  --ink-secondary: #544e45;
+  --ink-muted: #766e62;
+  --ink-inverse: #fbf8f2;
+
+  /* Rules & Borders */
+  --rule-hairline: rgba(27, 25, 22, 0.14);
+  --rule-medium: rgba(27, 25, 22, 0.24);
+  --rule-strong: rgba(27, 25, 22, 0.45);
+
+  /* Dominant Archival Stamp Accent */
+  --accent-seal: #9a2b26;
+  --accent-seal-deep: #7a1f1b;
+  --accent-seal-soft: rgba(154, 43, 38, 0.09);
+
+  /* Semantic Field Diff Tones */
+  --ink-added: #235940;
+  --bg-added: rgba(35, 89, 64, 0.1);
+  --ink-modified: #8a5614;
+  --bg-modified: rgba(138, 86, 20, 0.1);
+  --ink-removed: #9a2b26;
+  --bg-removed: rgba(154, 43, 38, 0.1);
+
+  /* Typography Families */
+  --font-display: "Newsreader", "Georgia", "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  /* Rhythm & Radii */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --shadow-sheet: 0 1px 0 rgba(27, 25, 22, 0.06), 0 12px 32px -18px rgba(27, 25, 22, 0.16);
+  --shadow-modal: 0 28px 64px -20px rgba(27, 25, 22, 0.35);
+
+  /* Motion */
+  --ease-archival: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+}

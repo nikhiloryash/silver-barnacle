@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Meridian Compass Emblem Avatar 2024">
+  <rect width="400" height="400" fill="#232B26"/>
+  <circle cx="200" cy="200" r="144" fill="none" stroke="#E8E1D3" stroke-width="1.2" stroke-opacity="0.45"/>
+  <circle cx="200" cy="200" r="118" fill="#F4EFE6"/>
+  <circle cx="200" cy="200" r="102" fill="none" stroke="#232B26" stroke-width="1" stroke-dasharray="2 4"/>
+  <!-- Archival compass star -->
+  <polygon points="200,114 218,182 286,200 218,218 200,286 182,218 114,200 182,182" fill="#232B26"/>
+  <polygon points="200,136 212,188 264,200 212,212 200,264 188,212 136,200 188,188" fill="#9A2B26"/>
+  <circle cx="200" cy="200" r="16" fill="#F4EFE6" stroke="#232B26" stroke-width="2"/>
+  <text x="200" y="370" text-anchor="middle" font-family="monospace" font-size="11" fill="#E8E1D3" letter-spacing="3">MERIDIAN · 2024 · REV-04</text>
+</svg>
