@@ -3,164 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Profile Archive &amp; Account Audit Ledger</title>
+  <title>Gallery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./src/styles/tokens.css" />
   <link rel="stylesheet" href="./src/styles/main.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to archive content</a>
-
   <div id="file-protocol-banner" class="protocol-banner" hidden>
-    <div class="protocol-banner__inner">
-      <span class="seal-tag">LOCAL SERVER REQUIRED</span>
+    <div class="container protocol-banner__inner">
       <p>
-        You opened <code>index.html</code> via <code>file://</code>. Modern browsers block
-        <code>fetch('./src/data/profile-history.json')</code> and ES modules on file URLs.
-        Run a static server from the project root — for example:
-        <code>python -m http.server 8080</code> or <code>npx serve .</code> — then open
-        <code>http://localhost:8080</code>.
+        Opened via <code>file://</code>. Serve this folder over HTTP (for example:
+        <code>python -m http.server 8080</code>) to load gallery data.
       </p>
     </div>
   </div>
 
-  <header class="masthead">
-    <div class="container">
-      <div class="masthead__folio-bar">
-        <div class="masthead__folio-meta">
-          <span class="seal-tag">FOLIO NO. 01</span>
-          <span class="mono-meta">SRC/DATA/PROFILE-HISTORY.JSON</span>
-          <span class="mono-meta" aria-hidden="true">·</span>
-          <span class="mono-meta">PUBLIC/PROFILE-ARCHIVE</span>
-        </div>
-        <nav class="masthead__nav" aria-label="Archive sections">
-          <a class="nav-pill" href="#audit-ledger">Audit Ledger</a>
-          <a class="nav-pill" href="#media-gallery">Media Contact Sheet</a>
-          <button type="button" class="nav-pill nav-pill--button" id="open-json-btn">
-            Inspect JSON
-          </button>
-        </nav>
-      </div>
-
-      <div id="masthead-dossier" class="masthead__dossier">
-        <div class="loading-skeleton">Loading account dossier…</div>
-      </div>
+  <header id="gallery-header" class="gallery-header">
+    <div class="container gallery-header__inner">
+      <h1 class="gallery-title">Gallery</h1>
     </div>
   </header>
 
-  <main id="main-content" class="container main-shell">
+  <main id="main-content" class="container gallery-main">
     <div id="app-error" class="error-banner" hidden role="alert"></div>
-
-    <!-- Section 1: Account Audit & Version History -->
-    <section id="audit-ledger" class="archive-section" aria-labelledby="audit-heading">
-      <div class="section-header">
-        <div>
-          <p class="section-kicker">SECTION I · CHRONOLOGICAL PROVENANCE</p>
-          <h2 id="audit-heading" class="section-title">Account Audit &amp; Version History</h2>
-        </div>
-        <div class="audit-controls" role="region" aria-label="Filter revisions">
-          <label class="search-field">
-            <span class="sr-only">Search audit revisions</span>
-            <input
-              id="audit-search"
-              type="search"
-              placeholder="Search fields, actors, values, checksums…"
-              autocomplete="off"
-            />
-          </label>
-          <button type="button" id="sort-toggle" class="control-btn" aria-pressed="true">
-            Newest First ↓
-          </button>
-        </div>
-      </div>
-
-      <div id="event-filter-bar" class="filter-strip" role="group" aria-label="Filter by event category"></div>
-
-      <div class="audit-workspace">
-        <aside class="timeline-rail" aria-label="Revision timeline">
-          <div class="rail-header">
-            <span class="mono-meta">REVISION INDEX</span>
-            <span id="revision-count-label" class="mono-meta">0 ENTRIES</span>
-          </div>
-          <ol id="revision-list" class="revision-list"></ol>
-        </aside>
-
-        <section id="dossier-panel" class="dossier-panel" aria-live="polite" aria-label="Selected revision dossier">
-          <div class="loading-skeleton">Select a revision to inspect field-level changes…</div>
-        </section>
-      </div>
-    </section>
-
-    <!-- Section 2: Archived Media Contact Sheet -->
-    <section id="media-gallery" class="archive-section archive-section--gallery" aria-labelledby="gallery-heading">
-      <div class="section-header">
-        <div>
-          <p class="section-kicker">SECTION II · CUSTODY ARTIFACTS</p>
-          <h2 id="gallery-heading" class="section-title">Archived Media Contact Sheet</h2>
-          <p class="section-subtitle">
-            Visual artifacts loaded directly from <code>public/profile-archive/</code> and indexed to their originating audit revision.
-          </p>
-        </div>
-        <div id="gallery-count-label" class="mono-meta gallery-counter">0 PLATES</div>
-      </div>
-
-      <div class="gallery-controls">
-        <div id="media-category-bar" class="filter-strip" role="group" aria-label="Filter media by category"></div>
-        <div id="media-status-bar" class="filter-strip" role="group" aria-label="Filter media by status"></div>
-      </div>
-
-      <div id="media-grid" class="media-grid"></div>
-    </section>
+    <div id="media-grid" class="gallery-grid" aria-live="polite">
+      <div class="loading-skeleton">Loading photos…</div>
+    </div>
   </main>
 
-  <footer class="archive-footer">
-    <div class="container archive-footer__inner">
-      <p class="mono-meta">
-        STATIC FRONTEND ARCHIVE · NO BUILD STEP · READ-ONLY AUDIT LEDGER
-      </p>
-      <p class="mono-meta" id="footer-account-meta"></p>
-    </div>
-  </footer>
-
-  <!-- Lightbox Modal for Archived Media Plates -->
-  <dialog id="plate-modal" class="archival-modal" aria-labelledby="plate-modal-title">
-    <div class="archival-modal__surface">
-      <header class="archival-modal__header">
-        <div class="archival-modal__heading-group">
-          <span id="plate-modal-code" class="seal-tag">PLATE</span>
-          <h3 id="plate-modal-title" class="archival-modal__title">Media Plate</h3>
+  <dialog id="plate-modal" class="lightbox" aria-label="Photo viewer">
+    <div class="lightbox__surface">
+      <div id="plate-modal-body" class="lightbox__body"></div>
+      <div class="lightbox__bar">
+        <span id="plate-modal-date" class="lightbox__date"></span>
+        <div class="lightbox__actions">
+          <button type="button" id="plate-prev-btn" class="lightbox__btn" aria-label="Previous photo">← Prev</button>
+          <button type="button" id="plate-next-btn" class="lightbox__btn" aria-label="Next photo">Next →</button>
+          <button type="button" id="plate-close-btn" class="lightbox__btn lightbox__btn--close" aria-label="Close photo viewer">Close ✕</button>
         </div>
-        <div class="archival-modal__actions">
-          <button type="button" id="plate-prev-btn" class="control-btn" aria-label="Previous plate">← Prev</button>
-          <button type="button" id="plate-next-btn" class="control-btn" aria-label="Next plate">Next →</button>
-          <button type="button" id="plate-close-btn" class="control-btn control-btn--close" aria-label="Close plate inspector">Close ✕</button>
-        </div>
-      </header>
-      <div id="plate-modal-body" class="archival-modal__body"></div>
-    </div>
-  </dialog>
-
-  <!-- Raw JSON Inspector Modal -->
-  <dialog id="json-modal" class="archival-modal archival-modal--wide" aria-labelledby="json-modal-title">
-    <div class="archival-modal__surface">
-      <header class="archival-modal__header">
-        <div class="archival-modal__heading-group">
-          <span class="seal-tag">SOURCE DATA</span>
-          <h3 id="json-modal-title" class="archival-modal__title">src/data/profile-history.json</h3>
-        </div>
-        <div class="archival-modal__actions">
-          <button type="button" id="copy-json-btn" class="control-btn">Copy JSON</button>
-          <button type="button" id="download-json-btn" class="control-btn">Download JSON</button>
-          <button type="button" id="json-close-btn" class="control-btn control-btn--close" aria-label="Close JSON inspector">Close ✕</button>
-        </div>
-      </header>
-      <div class="json-modal__body">
-        <pre id="json-code-view" class="json-pre"></pre>
       </div>
     </div>
   </dialog>
