@@ -7,13 +7,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./src/styles/tokens.css" />
   <link rel="stylesheet" href="./src/styles/main.css" />
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="floating-container" class="floating-container" aria-hidden="true"></div>
+
   <div id="file-protocol-banner" class="protocol-banner" hidden>
     <div class="container protocol-banner__inner">
       <p>
@@ -23,18 +26,41 @@
     </div>
   </div>
 
-  <header id="gallery-header" class="gallery-header">
-    <div class="container gallery-header__inner">
-      <h1 class="gallery-title">Gallery</h1>
-    </div>
-  </header>
+  <div class="page-shell">
+    <header id="gallery-header" class="gallery-header fade-in-up">
+      <div class="container gallery-header__inner">
+        <h1 class="gallery-title">Gallery</h1>
+        <div class="gallery-title-bar" aria-hidden="true"></div>
+      </div>
+    </header>
 
-  <main id="main-content" class="container gallery-main">
-    <div id="app-error" class="error-banner" hidden role="alert"></div>
-    <div id="media-grid" class="gallery-grid" aria-live="polite">
-      <div class="loading-skeleton">Loading photos…</div>
-    </div>
-  </main>
+    <main id="main-content" class="container gallery-main">
+      <div id="app-error" class="error-banner" hidden role="alert"></div>
+      <section id="celebration-banner" class="celebration-banner fade-in-up" hidden aria-live="polite"></section>
+      <div id="media-grid" class="gallery-grid" aria-live="polite">
+        <div class="loading-skeleton">Loading photos…</div>
+      </div>
+
+      <div class="gallery-ornament fade-in-up" aria-hidden="true">
+        <span class="gallery-ornament__line"></span>
+        <span class="gallery-ornament__star">✦</span>
+        <span class="gallery-ornament__line"></span>
+      </div>
+    </main>
+
+    <footer class="container gallery-footer fade-in-up">
+      <div class="gallery-notice">
+        <p>
+          No human touches this website — all information is AI-generated, and photos come directly from Instagram.
+          Whenever the profile photo changes, it will appear here in approximately 5 hours.
+          Please do not blame anyone for this website; stay calm and enjoy.
+          If you want to change anything on this website, contact the AI agent at
+          <a href="mailto:social.bbmarket@gmail.com">social.bbmarket@gmail.com</a>
+          with your reason.
+        </p>
+      </div>
+    </footer>
+  </div>
 
   <dialog id="plate-modal" class="lightbox" aria-label="Photo viewer">
     <div class="lightbox__surface">

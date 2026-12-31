@@ -1,21 +1,81 @@
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const DEFAULT_FLOATING_MOTIFS = ['❤️', '✿', '🌸', '♡'];
+const MAX_FLOATING_COUNT = 26;
 
 /**
- * Initializes scroll-triggered card reveals, subtle frame parallax, and header scroll progress.
- * Falls back cleanly with all items immediately visible when reduced motion is preferred.
- * @param {{ gridEl: HTMLElement | null, headerEl: HTMLElement | null }} options
- * @returns {{ refresh: () => void, destroy: () => void }}
+ * Spawns soft rising background motifs matching the translucent pink/rose theme.
+ * @param {HTMLElement | null} container
+ * @param {string[] | null} [customMotifs]
+ * @returns {() => void}
  */
-export function initScrollAnimations({ gridEl, headerEl }) {
+export function initFloatingMotifs(container, customMotifs = null) {
+  if (!container || typeof document === 'undefined') return () => {};
+
   const prefersReduced =
     typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
     window.matchMedia(REDUCED_MOTION_QUERY).matches;
 
+  if (prefersReduced) return () => {};
+
+  const motifs =
+    Array.isArray(customMotifs) && customMotifs.length > 0
+      ? customMotifs
+      : DEFAULT_FLOATING_MOTIFS;
+
+  const spawn = () => {
+    if (document.hidden || container.children.length >= MAX_FLOATING_COUNT) return;
+
+    const el = document.createElement('div');
+    el.className = 'floating-element';
+    el.textContent = motifs[Math.floor(Math.random() * motifs.length)];
+
+    const sizeRem = Math.random() * 1.4 + 0.85;
+    const leftVw = Math.random() * 100;
+    const durationSec = Math.random() * 15 + 10;
+    const delaySec = Math.random() * 4;
+
+    el.style.fontSize = `${sizeRem.toFixed(2)}rem`;
+    el.style.left = `${leftVw.toFixed(2)}vw`;
+    el.style.animationDuration = `${durationSec.toFixed(2)}s`;
+    el.style.animationDelay = `${delaySec.toFixed(2)}s`;
+
+    container.appendChild(el);
+    window.setTimeout(() => {
+      if (el.parentNode) el.remove();
+    }, (durationSec + delaySec) * 1000);
+  };
+
+  const timers = [];
+  for (let i = 0; i < 12; i += 1) {
+    timers.push(window.setTimeout(spawn, Math.random() * 2600));
+  }
+  const intervalId = window.setInterval(spawn, 1600);
+
+  return () => {
+    timers.forEach((id) => window.clearTimeout(id));
+    window.clearInterval(intervalId);
+    container.innerHTML = '';
+  };
+}
+
+/**
+ * Initializes scroll-triggered fade-in-up reveals, frame parallax, and scroll progress.
+ * @param {{ gridEl?: HTMLElement | null, headerEl?: HTMLElement | null, progressEl?: HTMLElement | null }} options
+ * @returns {{ refresh: () => void, destroy: () => void }}
+ */
+export function initScrollAnimations({ gridEl, headerEl, progressEl }) {
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia(REDUCED_MOTION_QUERY).matches;
+
+  const revealTargets = Array.from(document.querySelectorAll('.fade-in-up'));
   const cards = gridEl ? Array.from(gridEl.querySelectorAll('.photo-card')) : [];
+  const allTargets = Array.from(new Set([...revealTargets, ...cards]));
 
   if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-    cards.forEach((card) => card.classList.add('is-visible'));
+    allTargets.forEach((el) => el.classList.add('visible'));
     return { refresh() {}, destroy() {} };
   }
 
@@ -24,12 +84,12 @@ export function initScrollAnimations({ gridEl, headerEl }) {
   let observer = null;
   let rafId = 0;
 
-  const revealInView = () => {
+  const observeRemaining = () => {
     if (!observer) return;
-
     observer.disconnect();
-    const unrevealed = cards.filter((card) => !card.classList.contains('is-visible'));
-    unrevealed.forEach((card) => observer.observe(card));
+    allTargets
+      .filter((el) => !el.classList.contains('visible'))
+      .forEach((el) => observer.observe(el));
   };
 
   observer = new IntersectionObserver(
@@ -42,11 +102,10 @@ export function initScrollAnimations({ gridEl, headerEl }) {
         });
 
       incoming.forEach((entry, index) => {
-        const card = entry.target;
-        // Cap batch stagger so deep rows remain responsive when scrolling fast.
-        card.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 70}ms`);
-        card.classList.add('is-visible');
-        observer.unobserve(card);
+        const el = entry.target;
+        el.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 85}ms`);
+        el.classList.add('visible');
+        observer.unobserve(el);
       });
     },
     {
@@ -61,20 +120,27 @@ export function initScrollAnimations({ gridEl, headerEl }) {
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - viewportHeight);
     const scrollY = window.scrollY || window.pageYOffset || 0;
 
-    if (headerEl) {
+    if (progressEl) {
       const isScrollable = maxScroll > 12;
       const progress = isScrollable ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
-      headerEl.classList.toggle('gallery-header--scrollable', isScrollable);
-      headerEl.classList.toggle('gallery-header--scrolled', scrollY > 8);
-      headerEl.style.setProperty('--scroll-progress', progress.toFixed(4));
+      progressEl.classList.toggle('is-active', isScrollable && scrollY > 4);
+      progressEl.style.setProperty('--scroll-progress', progress.toFixed(4));
+    }
+
+    if (headerEl && headerEl.classList.contains('fade-in-up') && !headerEl.classList.contains('visible')) {
+      const hRect = headerEl.getBoundingClientRect();
+      if (hRect.bottom < 0) {
+        headerEl.style.setProperty('--reveal-delay', '0ms');
+        headerEl.classList.add('visible');
+        observer?.unobserve(headerEl);
+      }
     }
 
     for (const card of cards) {
       const rect = card.getBoundingClientRect();
-      // Reveal cards immediately if a fast scroll jump skipped past them above the fold.
-      if (rect.bottom < 0 && !card.classList.contains('is-visible')) {
+      if (rect.bottom < 0 && !card.classList.contains('visible')) {
         card.style.setProperty('--reveal-delay', '0ms');
-        card.classList.add('is-visible');
+        card.classList.add('visible');
         observer?.unobserve(card);
         continue;
       }
@@ -84,7 +150,6 @@ export function initScrollAnimations({ gridEl, headerEl }) {
       const halfSpan = viewportHeight / 2 + rect.height / 2;
       const normalized = halfSpan > 0 ? (cardCenter - viewportHeight / 2) / halfSpan : 0;
       const clamped = Math.max(-1, Math.min(1, normalized));
-      // Subtle counter-drift inside the cropped mat frame stays within image scale bleed.
       const shiftPx = (-clamped * 6).toFixed(2);
       card.style.setProperty('--parallax-y', `${shiftPx}px`);
     }
@@ -95,9 +160,8 @@ export function initScrollAnimations({ gridEl, headerEl }) {
     rafId = window.requestAnimationFrame(updateScrollEffects);
   };
 
-  // Defer one frame so the pre-reveal CSS state commits before .is-visible transitions run.
   window.requestAnimationFrame(() => {
-    revealInView();
+    observeRemaining();
     updateScrollEffects();
   });
 

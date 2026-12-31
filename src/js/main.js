@@ -1,10 +1,12 @@
 import { normalizeProfileHistory } from './auditEngine.js';
+import { getActiveCelebration } from './celebrations.js';
 import {
+  renderCelebrationBanner,
   renderGalleryHeader,
   renderLightboxBody,
   renderMediaGrid,
 } from './renderers.js';
-import { initScrollAnimations } from './scrollEffects.js';
+import { initFloatingMotifs, initScrollAnimations } from './scrollEffects.js';
 
 const DATA_URL = './src/data/profile-history.json';
 
@@ -16,6 +18,9 @@ const state = {
 
 const els = {
   galleryHeader: document.getElementById('gallery-header'),
+  celebrationBanner: document.getElementById('celebration-banner'),
+  scrollProgress: document.getElementById('scroll-progress'),
+  floatingContainer: document.getElementById('floating-container'),
   appError: document.getElementById('app-error'),
   mediaGrid: document.getElementById('media-grid'),
   plateModal: document.getElementById('plate-modal'),
@@ -91,6 +96,10 @@ function setupEventListeners() {
 }
 
 async function init() {
+  const celebration = getActiveCelebration(new Date(), window.location.search);
+  initFloatingMotifs(els.floatingContainer, celebration?.motifs);
+  renderCelebrationBanner(els.celebrationBanner, celebration);
+
   try {
     const response = await fetch(DATA_URL, { cache: 'no-cache' });
     if (!response.ok) {
@@ -115,6 +124,7 @@ async function init() {
     initScrollAnimations({
       gridEl: els.mediaGrid,
       headerEl: els.galleryHeader,
+      progressEl: els.scrollProgress,
     });
     setupEventListeners();
   } catch (error) {

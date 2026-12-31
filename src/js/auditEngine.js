@@ -103,14 +103,21 @@ function coerceCollection(candidate) {
   return null;
 }
 
+function parseDateMs(value) {
+  if (!value) return NaN;
+  const raw = String(value).trim();
+  const normalized = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T00:00:00Z` : raw;
+  return Date.parse(normalized);
+}
+
 function compareMediaNewestFirst(a, b) {
-  if (a.version !== null && b.version !== null && a.version !== b.version) {
-    return b.version - a.version;
-  }
-  const timeA = Date.parse(a.capturedAt || '');
-  const timeB = Date.parse(b.capturedAt || '');
+  const timeA = parseDateMs(a.capturedAt);
+  const timeB = parseDateMs(b.capturedAt);
   if (!Number.isNaN(timeA) && !Number.isNaN(timeB) && timeA !== timeB) {
     return timeB - timeA;
+  }
+  if (a.version !== null && b.version !== null && a.version !== b.version) {
+    return b.version - a.version;
   }
   return b.orderIndex - a.orderIndex;
 }
@@ -170,6 +177,7 @@ export function normalizeProfileHistory(rawData) {
           item.title ||
           item.name ||
           (version !== null ? `Photo v${version}` : filename || `Photo ${idx + 1}`),
+        badge: item.badge || item.emoji || '',
         capturedAt: item.date || item.capturedAt || item.timestamp || item.createdAt || '',
       };
     })
